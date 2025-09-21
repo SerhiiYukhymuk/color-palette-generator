@@ -69,29 +69,11 @@ def hex_to_rgb(hex_color):
 	return r, g, b
 
 def hex_to_hsl(r, g, b):
-	# Find the maximum and minimum values
 	max_val = max(r, g, b)
 	min_val = min(r, g, b)
 	
-	# Calculate the lightness
-	l = (max_val + min_val) / 2.0
-	# Convert to percentage
-	l *= 100
-	
-	# Calculate the saturation
-	if max_val == min_val:
-		s = 0.0  # Achromatic
-	else:
-		if l <= 0.5:
-			s = (max_val - min_val) / (max_val + min_val)
-		else:
-			s = (max_val - min_val) / (2.0 - max_val - min_val)
-	# Convert to percentage
-	s *= 100
-
 	# Calculate the hue
 	delta_val = max_val - min_val
-
 	if delta_val == 0:
 		h = 0.0  # Achromatic
 	else:
@@ -103,9 +85,22 @@ def hex_to_hsl(r, g, b):
 			h = 2.0 + (b - r) / delta_val
 		elif max_val == b:
 			h = 4.0 + (r - g) / delta_val
-
 		h *= 60.0  # Convert to degrees
 
+	# Calculate the saturation
+	if max_val == min_val:
+		s = 0.0  # Achromatic
+	else:
+		if l <= 0.5:
+			s = (max_val - min_val) / (max_val + min_val)
+		else:
+			s = (max_val - min_val) / (2.0 - max_val - min_val)
+	s *= 100 # Convert to percentage
+
+	# Calculate the lightness
+	l = (max_val + min_val) / 2.0
+	l *= 100 # Convert to percentage
+	
 	return h, s, l
 
 def hex_to_brightness(r, g, b):
@@ -115,9 +110,6 @@ def rgb_to_hex(r, g, b):
 	r = color_to_hex(r)
 	g = color_to_hex(g)
 	b = color_to_hex(b)
-	# r, g, b = rgb_corrector(r, g, b)
-	# --- Define the colors and styles to use:
-	# print(f'\thttps://www.colorhexa.com/{r}{g}{b}')
 	return r, g, b
 
 def color_to_hex(color):
@@ -315,10 +307,7 @@ def rgbcmy_generator(r, g, b, hue):
 # 	return color_to_hex(rgb[0][0]), color_to_hex(rgb[1][0]), color_to_hex(rgb[2][0])
 
 def hex_to_base8(hex_color):
-	# Remove the '#' if present and convert to uppercase
 	hex_color = hex_color.lstrip('#').upper()
-	
-	# Validate the hex color
 	if len(hex_color) != 6 or not all(c in '0123456789ABCDEF' for c in hex_color):
 		raise ValueError("Invalid hex color format. Expected #RRGGBB or RRGGBB.")
 
